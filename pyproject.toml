@@ -10,4 +10,5 @@ dependencies = [
     "langchain-ollama>=0.2",
     "langchain-anthropic>=0.3",
     "python-dotenv>=1.0",
+    "mcp>=1.0",
 ]

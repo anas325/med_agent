@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinical Triage Report</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+    .report {
+      max-width: 860px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.10);
+      overflow: hidden;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 100%);
+      color: #fff;
+      padding: 36px 40px 28px;
+    }
+    header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -.5px; }
+    header .meta { margin-top: 8px; font-size: .85rem; opacity: .8; }
+    .disclaimer {
+      margin-top: 14px;
+      background: rgba(255,255,255,.15);
+      border-left: 3px solid #ffcc00;
+      padding: 8px 14px;
+      font-size: .8rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+    .badge-emergency { background: #ff4444; color: #fff; }
+    .badge-urgent { background: #ff8800; color: #fff; }
+    .badge-routine { background: #22bb55; color: #fff; }
+    section { padding: 28px 40px; border-bottom: 1px solid #eef0f4; }
+    section:last-child { border-bottom: none; }
+    h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #2d6a9f;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2 .icon { font-size: 1.1rem; }
+    /* Q&A table */
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th {
+      background: #f7f9fc;
+      color: #555;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 2px solid #dde3ee;
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid #eef0f4; vertical-align: top; }
+    .q-num { width: 36px; color: #2d6a9f; font-weight: 700; }
+    .q-text { width: 46%; color: #333; }
+    .a-text { color: #555; font-style: italic; }
+    /* Synthesis */
+    .synthesis-row {
+      display: flex;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    .synthesis-row:last-child { border-bottom: none; }
+    .s-label {
+      min-width: 200px;
+      font-weight: 600;
+      color: #2d6a9f;
+      font-size: .88rem;
+    }
+    .s-value { color: #333; font-size: .9rem; }
+    /* Interim care */
+    ol { padding-left: 20px; }
+    ol li { padding: 4px 0; color: #444; font-size: .9rem; }
+    /* Physician */
+    .physician-box {
+      background: #f7f9fc;
+      border-left: 4px solid #2d6a9f;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      font-size: .9rem;
+    }
+    .approved { color: #22bb55; font-weight: 600; }
+    .reviewed { color: #ff8800; font-weight: 600; }
+    footer {
+      padding: 20px 40px;
+      background: #f7f9fc;
+      font-size: .78rem;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="report">
+
+  <header>
+    <h1>Clinical Triage Report &nbsp; <span class="badge badge-urgent">URGENT</span></h1>
+    <p class="meta">Generated: 2026-05-20 11:55 &nbsp;|&nbsp; Multi-Agent Triage System</p>
+    <div class="disclaimer">
+      ⚠ Preliminary AI-assisted triage only — does not replace clinical examination or professional diagnosis.
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="icon">💬</span> Diagnostic Interview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Question</th>
+          <th>Patient Answer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="q-num">Q1</td><td class="q-text">Could you tell me more about what's been causing you discomfort?</td><td class="a-text">i can't breathe easily</td></tr>
+<tr><td class="q-num">Q2</td><td class="q-text">Okay, I understand you're having trouble breathing. That's concerning. Here are some questions to help me understand the situation better:
+
+1.  **Is this a new symptom, or have you been experiencing it for a while?**</td><td class="a-text">it has been a while</td></tr>
+<tr><td class="q-num">Q3</td><td class="q-text">2.  **Is the difficulty breathing constant, or does it come and go? If it comes and goes, what triggers it?**
+3.  **What does the breathing difficulty feel like? Is it a tightness in your chest, shortness of breath, wheezing, or something else?**
+4.  **Are you experiencing any other symptoms, such as coughing, chest pain, dizziness, lightheadedness, or changes in heart rate?**
+5.  **Have you recently had any illnesses, like a cold or flu, or been exposed to any irritants like smoke or allergens?**
+
+These questions will help me understand the nature of your breathing difficulty and provide more relevant information.</td><td class="a-text">it comes and goes, i feel tightness in my chest</td></tr>
+<tr><td class="q-num">Q4</td><td class="q-text">4.  **Are you experiencing any other symptoms, such as coughing, chest pain, dizziness, lightheadedness, or changes in heart rate?**</td><td class="a-text">chest pain, dizziness, lightheadedness, changes in heart rate</td></tr>
+<tr><td class="q-num">Q5</td><td class="q-text">5.  **Have you recently had any illnesses, like a cold or flu, or been exposed to any irritants like smoke or allergens?**</td><td class="a-text">no</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="icon">🩺</span> Clinical Synthesis</h2>
+    <div class="synthesis-row"><span class="s-label">Chief Complaint</span><span class="s-value">Difficulty breathing, chest tightness, dizziness, lightheadedness, and changes in heart rate.</span></div>
+<div class="synthesis-row"><span class="s-label">Symptom Timeline</span><span class="s-value">Breathing difficulty has been present for a while (duration unspecified).</span></div>
+<div class="synthesis-row"><span class="s-label">Severity Assessment</span><span class="s-value">The patient reports "difficulty breathing" and chest tightness. The patient also reports dizziness, lightheadedness, and changes in heart rate, which are concerning.</span></div>
+<div class="synthesis-row"><span class="s-label">Associated Symptoms</span><span class="s-value">Chest pain, cough (implied due to mention of illness), dizziness, lightheadedness, changes in heart rate.</span></div>
+<div class="synthesis-row"><span class="s-label">Relevant History</span><span class="s-value">No recent illnesses (cold or flu) or exposure to irritants (smoke or allergens).</span></div>
+<div class="synthesis-row"><span class="s-label">Suspected Clinical Direction</span><span class="s-value">Possible respiratory issue (asthma, COPD exacerbation, or other respiratory distress). Potential cardiac involvement given dizziness, lightheadedness, and changes in heart rate.</span></div>
+<div class="synthesis-row"><span class="s-label">Urgency Level</span><span class="s-value">Urgent</span></div>
+<div class="synthesis-row"><span class="s-label">Recommended Next Steps</span><span class="s-value"></span></div>
+<p>1.  **Immediate assessment**: Vital signs (heart rate, blood pressure, respiratory rate, oxygen saturation).</p>
+<p>2.  **Oxygen administration**: Assess oxygen saturation and administer supplemental oxygen if needed.</p>
+<p>3.  **Cardiac monitoring**: Continuous cardiac monitoring to assess for arrhythmia or other cardiac abnormalities.</p>
+<p>4.  **Chest X-ray**: To evaluate for pneumonia, pneumothorax, or other pulmonary pathology.</p>
+<p>5.  **Electrocardiogram (ECG)**: To rule out cardiac ischemia or arrhythmia.</p>
+<p>6.  **Consider consultation**: If clinical picture is unclear or if patient deteriorates, consult with a physician.</p>
+  </section>
+
+  <section>
+    <h2><span class="icon">💊</span> Interim Care Recommendations</h2>
+    <ol>
+<li>Rest and try to stay calm.</li>
+<li>Drink plenty of fluids.</li>
+<li>Sit or lie down to reduce strain on your heart.</li>
+<li>Consult a healthcare professional.</li>
+<li>Disclaimer: These measures are for interim care only and do not replace professional medical advice.</li>
+</ol>
+  </section>
+
+  <section>
+    <h2><span class="icon">👨‍⚕️</span> Physician Review &nbsp; <span class="approved">✔ Approved by physician</span></h2>
+    <div class="physician-box">
+      Approved without modifications.
+    </div>
+  </section>
+
+  <footer>
+    This report was generated by an AI-assisted triage system and reviewed by a licensed physician.
+    It is intended as a preliminary summary only. Always follow the advice of your healthcare provider.
+  </footer>
+
+</div>
+</body>
+</html>
