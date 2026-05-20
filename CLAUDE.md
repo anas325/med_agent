@@ -32,22 +32,24 @@ uv run pytest tests/test_graph.py -v
 uv run pytest
 ```
 
-## Intended Architecture
+## Architecture
 
-The app should be structured as a LangGraph `StateGraph` with the following nodes and flow:
+### Diagnostic agent (`med_agent/`)
 
 ```
-intake_agent → summary_agent → [human_review interrupt] → report_agent
+START → generate_question → collect_answer ──(count < 5)──→ generate_question
+                                           └─(count == 5)──→ synthesize → END
 ```
 
-**State** (`AgentState`): a `TypedDict` holding patient data, clinical summary, physician feedback, and final report.
+**State** (`DiagnosticState` in `state.py`): `messages` (LangChain reducer), `qa_pairs` (list of `{question, answer}`), `question_count`, `current_question`, `synthesis`.
 
-**Nodes:**
-- `intake_agent` — collects and validates patient information (symptoms, history, vitals)
-- `summary_agent` — produces a preliminary clinical summary from the intake data
-- `human_review` — `interrupt()` checkpoint where the treating physician reviews and annotates the summary
-- `report_agent` — generates a structured final report incorporating physician feedback
+**Nodes** (`nodes.py`):
+- `generate_question` — calls the LLM with full Q&A history to produce the next contextual question; stores it in `state["current_question"]`
+- `collect_answer` — calls `interrupt(current_question)`; on resume stores the Q&A pair and increments `question_count`
+- `synthesize` — builds a structured clinical synthesis from all 5 pairs
 
-**Human-in-the-loop:** use LangGraph's `interrupt()` / `Command(resume=...)` pattern (not the deprecated `interrupt_before`). The graph must be compiled with a `MemorySaver` checkpointer to support interrupts.
+**Why two separate nodes for question + answer?** If `interrupt()` and the LLM call lived in the same node, the LLM would re-execute on resume (LangGraph re-enters the node from the top), producing a different question than was shown to the user. Splitting them makes the LLM call run once, then the interrupt node is idempotent.
 
-**Entry point:** `main.py` → builds and runs the graph, handles the interrupt/resume loop for physician input.
+**Human-in-the-loop:** `interrupt()` / `Command(resume=...)` pattern (langgraph ≥ 0.2). Graph compiled with `MemorySaver`. `main.py` polls `graph.get_state(config).tasks[*].interrupts` after each `invoke` call.
+
+**LLM:** `ChatAnthropic`, defaults to `claude-sonnet-4-6`, overridable via `ANTHROPIC_MODEL` env var. Requires `ANTHROPIC_API_KEY` in the environment.

@@ -1,7 +1,13 @@
 [project]
 name = "med-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Clinical triage multi-agent workflow"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "langchain-ollama>=0.2",
+    "langchain-anthropic>=0.3",
+    "python-dotenv>=1.0",
+]
