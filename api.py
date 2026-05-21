@@ -7,12 +7,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 
 load_dotenv()
 from med_agent import build_graph  # noqa: E402
 
-_graph = build_graph()
+_graph = build_graph(checkpointer=MemorySaver())
 app = FastAPI(title="Medical Triage Agent API", version="1.0.0")
 
 _INITIAL_STATE = {
@@ -226,4 +227,4 @@ async def get_report(thread_id: str) -> HTMLResponse:
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("api:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run("api:app", host="localhost", port=8001, reload=False)
