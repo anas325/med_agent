@@ -1,0 +1,8 @@
+{
+  "graphs": {
+    "med_agent": "med_agent.graph:graph"
+  },
+  "env": ".env",
+  "python_version": "3.12",
+  "dependencies": ["."]
+}

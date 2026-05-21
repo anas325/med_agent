@@ -89,12 +89,11 @@ def _deterministic_route(state: AgentState) -> tuple[str, str]:
 # ---------------------------------------------------------------------------
 
 def generate_question_node(state: AgentState) -> dict:
-    """Generate the next contextual question and store it in state."""
     llm = _get_llm()
-    question_number = state["question_count"] + 1
+    question_number = state.get("question_count", 0) + 1
 
     messages = [SystemMessage(content=QUESTION_SYSTEM_PROMPT)]
-    for qa in state["qa_pairs"]:
+    for qa in state.get("qa_pairs", []):
         messages.extend([
             AIMessage(content=qa["question"]),
             HumanMessage(content=qa["answer"]),
@@ -111,8 +110,8 @@ def collect_answer_node(state: AgentState) -> dict:
     user_answer = interrupt(question)
 
     return {
-        "qa_pairs": state["qa_pairs"] + [{"question": question, "answer": user_answer}],
-        "question_count": state["question_count"] + 1,
+        "qa_pairs": state.get("qa_pairs", []) + [{"question": question, "answer": user_answer}],
+        "question_count": state.get("question_count", 0) + 1,
         "current_question": None,
         "messages": [AIMessage(content=question), HumanMessage(content=user_answer)],
     }

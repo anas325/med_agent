@@ -1,4 +1,3 @@
-from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from .nodes import (
@@ -21,10 +20,10 @@ def _supervisor_route(state: AgentState) -> str:
 
 
 def _diagnostic_route(state: AgentState) -> str:
-    return "generate_question" if state["question_count"] < 5 else "synthesize"
+    return "generate_question" if state.get("question_count", 0) < 5 else "synthesize"
 
 
-def build_graph():
+def build_graph(checkpointer=None):
     builder = StateGraph(AgentState)
 
     # Nodes
@@ -63,4 +62,7 @@ def build_graph():
     # Report agent → supervisor
     builder.add_edge("report_agent", "supervisor")
 
-    return builder.compile(checkpointer=MemorySaver())
+    return builder.compile(checkpointer=checkpointer)
+
+
+graph = build_graph()

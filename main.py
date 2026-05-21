@@ -3,6 +3,7 @@ import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
+from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command
 
 load_dotenv()
@@ -19,7 +20,7 @@ def _save_report(html: str) -> Path:
 
 
 def run() -> None:
-    graph = build_graph()
+    graph = build_graph(MemorySaver())
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
 
     print("=" * 56)
